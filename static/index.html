@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060a11" />
+  <title>CrediSense — Loan Default Prediction System</title>
+  <meta name="description"
+    content="Intelligent loan default risk assessment powered by calibrated machine learning. Evaluate borrower profiles with instant probability scoring and clear threshold guidance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Subtle ambient FinTech background glow -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 6V12C20 17.25 16.58 21.74 12 23C7.42 21.74 4 17.25 4 12V6L12 2Z" stroke="currentColor"
+              stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M8.5 12.5L10.8 14.8L15.8 9.5" stroke="#34d399" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Credi<span class="brand-accent">Sense</span></span>
+          <span class="brand-tagline">Loan Default Prediction System</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="api-status" id="apiStatus" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking API…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- Hero Intro + Quick Scenario Presets -->
+    <section class="intro-bar" aria-labelledby="pageTitle">
+      <div class="intro-copy">
+        <div class="eyebrow">Underwriting Intelligence</div>
+        <h1 id="pageTitle">Assess Loan Default Risk in Seconds</h1>
+        <p class="intro-subtitle">
+          Get a clearer picture of loan risk through a simple assessment of your financial profile and loan details.
+        </p>
+      </div>
+
+      <div class="preset-panel" aria-label="Sample applicant profiles">
+        <span class="preset-label">Try a sample profile:</span>
+        <div class="preset-buttons">
+          <button type="button" class="btn-preset" data-preset="prime">
+            <span class="preset-dot dot-low"></span>Prime Applicant
+          </button>
+          <button type="button" class="btn-preset" data-preset="moderate">
+            <span class="preset-dot dot-warn"></span>Moderate Profile
+          </button>
+          <button type="button" class="btn-preset" data-preset="highrisk">
+            <span class="preset-dot dot-high"></span>High-Risk Profile
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Studio Workspace -->
+    <div class="studio-grid">
+      <!-- Left Column: Borrower & Loan Application Form -->
+      <section class="form-column" aria-label="Loan application inputs">
+        <form id="predictionForm" novalidate>
+          <!-- Error Banner (shown on form validation or API failure) -->
+          <div class="alert-banner hidden" id="errorBanner" role="alert" aria-live="assertive">
+            <div class="alert-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="alert-content">
+              <strong id="errorTitle">Please check your entries</strong>
+              <p id="errorMessage"></p>
+            </div>
+            <button type="button" class="alert-close" id="dismissError" aria-label="Dismiss error">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Card 1: Borrower Profile -->
+          <div class="card form-card">
+            <div class="card-header">
+              <div class="step-badge">01</div>
+              <div>
+                <h2>Borrower Profile</h2>
+                <p>Basic personal, income, and housing details of the applicant.</p>
+              </div>
+            </div>
+
+            <div class="fields-grid">
+              <!-- person_age -->
+              <div class="field-group" data-field="person_age">
+                <div class="label-row">
+                  <label for="person_age">
+                    Applicant Age
+                    <span class="unit-badge">Years</span>
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Applicant Age"
+                    data-tooltip="Borrower's age in whole years (18 or older). Lenders assess age alongside credit history length to gauge financial stability.">?</button>
+                </div>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="person_age" name="person_age" min="18" max="120" step="1" inputmode="numeric"
+                    placeholder="e.g. 28" required />
+                  <span class="input-suffix">yrs</span>
+                </div>
+                <p class="field-help">Enter the borrower's current age in whole years (minimum 18). Example:
+                  <strong>28</strong>.
+                </p>
+                <p class="field-error" id="err-person_age" aria-live="polite"></p>
+              </div>
+
+              <!-- person_income -->
+              <div class="field-group" data-field="person_income">
+                <div class="label-row">
+                  <label for="person_income">
+                    Annual Income
+                    <span class="unit-badge">$ / year</span>
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Annual Income"
+                    data-tooltip="Total yearly gross income before taxes. This helps determine how easily the borrower can afford loan repayments.">?</button>
+                </div>
+                <div class="input-wrap has-prefix has-suffix">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="person_income" name="person_income" min="1000" step="500" inputmode="decimal"
+                    placeholder="e.g. 65000" required />
+                  <span class="input-suffix">/ yr</span>
+                </div>
+                <p class="field-help">Gross yearly income in USD before taxes (minimum $1,000). Example:
+                  <strong>65000</strong> for $65,000/yr.
+                </p>
+                <p class="field-error" id="err-person_income" aria-live="polite"></p>
+              </div>
+
+              <!-- person_home_ownership -->
+              <div class="field-group field-span-2" data-field="person_home_ownership">
+                <div class="label-row">
+                  <label for="person_home_ownership">
+                    Home Ownership Status
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Home Ownership Status"
+                    data-tooltip="Current housing situation. Homeowners and mortgage holders often show different financial commitments than renters.">?</button>
+                </div>
+                <select id="person_home_ownership" name="person_home_ownership" class="sr-only-select" required>
+                  <option value="RENT">Rent</option>
+                  <option value="MORTGAGE">Mortgage</option>
+                  <option value="OWN">Own Outright</option>
+                  <option value="OTHER">Other</option>
+                </select>
+                <div class="segmented-group" data-for="person_home_ownership" role="radiogroup"
+                  aria-label="Home Ownership Status">
+                  <button type="button" class="seg-btn is-active" data-value="RENT" role="radio" aria-checked="true">
+                    <span class="seg-title">Rent</span>
+                    <span class="seg-sub">Leased home</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-value="MORTGAGE" role="radio" aria-checked="false">
+                    <span class="seg-title">Mortgage</span>
+                    <span class="seg-sub">Paying home loan</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-value="OWN" role="radio" aria-checked="false">
+                    <span class="seg-title">Own</span>
+                    <span class="seg-sub">Paid in full</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-value="OTHER" role="radio" aria-checked="false">
+                    <span class="seg-title">Other</span>
+                    <span class="seg-sub">Family / other</span>
+                  </button>
+                </div>
+                <p class="field-help">Select whether the borrower rents, pays a mortgage, owns their home outright, or
+                  has another arrangement. Example: <strong>Rent</strong>.</p>
+                <p class="field-error" id="err-person_home_ownership" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Employment & Credit History -->
+          <div class="card form-card">
+            <div class="card-header">
+              <div class="step-badge">02</div>
+              <div>
+                <h2>Employment &amp; Credit History</h2>
+                <p>Work stability and historical credit bureau track record.</p>
+              </div>
+            </div>
+
+            <div class="fields-grid">
+              <!-- person_emp_length -->
+              <div class="field-group" data-field="person_emp_length">
+                <div class="label-row">
+                  <label for="person_emp_length">
+                    Employment Length
+                    <span class="unit-badge">Years</span>
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Employment Length"
+                    data-tooltip="Total years in current employment (supports decimals like 1.5 for 18 months). Enter 0 if newly employed or currently not working.">?</button>
+                </div>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="person_emp_length" name="person_emp_length" min="0" max="123" step="0.5"
+                    inputmode="decimal" placeholder="e.g. 4.0" required />
+                  <span class="input-suffix">yrs</span>
+                </div>
+                <p class="field-help">Years at current job (0 to 123; decimals allowed like 2.5). Example:
+                  <strong>4</strong>.
+                </p>
+                <p class="field-error" id="err-person_emp_length" aria-live="polite"></p>
+              </div>
+
+              <!-- cb_person_cred_hist_length -->
+              <div class="field-group" data-field="cb_person_cred_hist_length">
+                <div class="label-row">
+                  <label for="cb_person_cred_hist_length">
+                    Credit History Length
+                    <span class="unit-badge">2–30 yrs</span>
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Credit History Length"
+                    data-tooltip="Age in whole years of the applicant's oldest credit card, loan, or credit line on their bureau report.">?</button>
+                </div>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" min="2"
+                    max="30" step="1" inputmode="numeric" placeholder="e.g. 5" required />
+                  <span class="input-suffix">yrs</span>
+                </div>
+                <p class="field-help">Years since the applicant's first credit account opened (2 to 30 whole years).
+                  Example: <strong>5</strong>.</p>
+                <p class="field-error" id="err-cb_person_cred_hist_length" aria-live="polite"></p>
+              </div>
+
+              <!-- cb_person_default_on_file -->
+              <div class="field-group field-span-2" data-field="cb_person_default_on_file">
+                <div class="label-row">
+                  <label for="cb_person_default_on_file">
+                    Previous Default on Credit File
+                  </label>
+                  <button type="button" class="tooltip-trigger"
+                    aria-label="More info about Previous Default on Credit File"
+                    data-tooltip="Whether the credit bureau has a historical record of the borrower failing to repay a prior loan or credit obligation.">?</button>
+                </div>
+                <select id="cb_person_default_on_file" name="cb_person_default_on_file" class="sr-only-select" required>
+                  <option value="N">No — Clean History</option>
+                  <option value="Y">Yes — Prior Default</option>
+                </select>
+                <div class="segmented-group segmented-two" data-for="cb_person_default_on_file" role="radiogroup"
+                  aria-label="Previous Default on Credit File">
+                  <button type="button" class="seg-btn is-active" data-value="N" role="radio" aria-checked="true">
+                    <span class="seg-title">No Prior Default</span>
+                    <span class="seg-sub">Clean repayment history</span>
+                  </button>
+                  <button type="button" class="seg-btn seg-btn-warn" data-value="Y" role="radio" aria-checked="false">
+                    <span class="seg-title">Yes, Default on File</span>
+                    <span class="seg-sub">Historical missed repayment</span>
+                  </button>
+                </div>
+                <p class="field-help">Indicate if the applicant has ever defaulted on a previous loan according to
+                  credit bureau records. Example: <strong>No Prior Default</strong>.</p>
+                <p class="field-error" id="err-cb_person_default_on_file" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Loan Details & Affordability -->
+          <div class="card form-card">
+            <div class="card-header">
+              <div class="step-badge">03</div>
+              <div>
+                <h2>Loan Details &amp; Affordability</h2>
+                <p>Loan size, purpose, interest pricing, and income burden.</p>
+              </div>
+            </div>
+
+            <div class="fields-grid">
+              <!-- loan_amnt -->
+              <div class="field-group" data-field="loan_amnt">
+                <div class="label-row">
+                  <label for="loan_amnt">
+                    Requested Loan Amount
+                    <span class="unit-badge">USD</span>
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Requested Loan Amount"
+                    data-tooltip="The total principal amount requested in whole dollars (minimum $500).">?</button>
+                </div>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="loan_amnt" name="loan_amnt" min="500" step="100" inputmode="numeric"
+                    placeholder="e.g. 12000" required />
+                </div>
+                <p class="field-help">Total dollar amount the borrower wants to borrow (whole dollars, min $500).
+                  Example: <strong>12000</strong>.</p>
+                <p class="field-error" id="err-loan_amnt" aria-live="polite"></p>
+              </div>
+
+              <!-- loan_int_rate -->
+              <div class="field-group" data-field="loan_int_rate">
+                <div class="label-row">
+                  <label for="loan_int_rate">
+                    Interest Rate (APR)
+                    <span class="unit-badge">%</span>
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Interest Rate"
+                    data-tooltip="Annual interest rate offered for this loan (minimum 5.42%). Typical rates range from 6% for Grade A up to 22% for Grade G.">?</button>
+                </div>
+                <div class="input-wrap has-suffix">
+                  <input type="number" id="loan_int_rate" name="loan_int_rate" min="5.42" max="40" step="0.01"
+                    inputmode="decimal" placeholder="e.g. 10.50" required />
+                  <span class="input-suffix">%</span>
+                </div>
+                <p class="field-help">Annual percentage rate charged on the loan (minimum 5.42%). Example:
+                  <strong>10.50</strong>.
+                </p>
+                <p class="field-error" id="err-loan_int_rate" aria-live="polite"></p>
+              </div>
+
+              <!-- loan_intent -->
+              <div class="field-group" data-field="loan_intent">
+                <div class="label-row">
+                  <label for="loan_intent">
+                    Loan Purpose
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Loan Purpose"
+                    data-tooltip="The main reason the borrower needs the funds. Historical default rates vary across personal, medical, education, and business loans.">?</button>
+                </div>
+                <div class="select-wrap">
+                  <select id="loan_intent" name="loan_intent" required>
+                    <option value="PERSONAL">Personal Expense</option>
+                    <option value="DEBTCONSOLIDATION">Debt Consolidation</option>
+                    <option value="EDUCATION">Education</option>
+                    <option value="HOMEIMPROVEMENT">Home Improvement</option>
+                    <option value="MEDICAL">Medical Expense</option>
+                    <option value="VENTURE">Business / Venture</option>
+                  </select>
+                </div>
+                <p class="field-help">Primary reason for taking out this loan. Example: <strong>Debt
+                    Consolidation</strong>.</p>
+                <p class="field-error" id="err-loan_intent" aria-live="polite"></p>
+              </div>
+
+              <!-- loan_percent_income -->
+              <div class="field-group" data-field="loan_percent_income">
+                <div class="label-row">
+                  <label for="loan_percent_income">
+                    Loan-to-Income Ratio
+                    <span class="unit-badge">Decimal</span>
+                  </label>
+                  <div class="label-right">
+                    <span class="ratio-pill" id="ratioPercentPill">0% of income</span>
+                    <button type="button" class="tooltip-trigger" aria-label="More info about Loan-to-Income Ratio"
+                      data-tooltip="Loan amount divided by annual income as a decimal (for example, 0.20 = 20%). Automatically calculated for you, or edit manually if needed.">?</button>
+                  </div>
+                </div>
+                <div class="input-wrap has-sync">
+                  <input type="number" id="loan_percent_income" name="loan_percent_income" min="0" max="5" step="0.01"
+                    inputmode="decimal" placeholder="e.g. 0.18" required />
+                  <button type="button" class="sync-chip is-synced" id="syncRatioBtn"
+                    title="Automatically calculated from Loan Amount ÷ Annual Income">
+                    Auto-sync
+                  </button>
+                </div>
+                <p class="field-help">Decimal share of annual income (e.g. <strong>0.18</strong> = 18%). Auto-filled
+                  from Loan ÷ Income, or enter manually.</p>
+                <p class="field-error" id="err-loan_percent_income" aria-live="polite"></p>
+              </div>
+
+              <!-- loan_grade -->
+              <div class="field-group field-span-2" data-field="loan_grade">
+                <div class="label-row">
+                  <label for="loan_grade">
+                    Assigned Loan Grade
+                    <span class="unit-badge">A (Best) → G (Highest Risk)</span>
+                  </label>
+                  <button type="button" class="tooltip-trigger" aria-label="More info about Assigned Loan Grade"
+                    data-tooltip="Internal credit quality grade assigned during underwriting. Grade A represents prime credit; grades E–G carry substantially higher risk and interest rates.">?</button>
+                </div>
+                <select id="loan_grade" name="loan_grade" class="sr-only-select" required>
+                  <option value="A">A — Prime</option>
+                  <option value="B">B — Strong</option>
+                  <option value="C">C — Moderate</option>
+                  <option value="D">D — Fair</option>
+                  <option value="E">E — Subprime</option>
+                  <option value="F">F — High Risk</option>
+                  <option value="G">G — Very High</option>
+                </select>
+                <div class="grade-grid" data-for="loan_grade" role="radiogroup" aria-label="Assigned Loan Grade">
+                  <button type="button" class="grade-btn" data-value="A" role="radio" aria-checked="false">
+                    <span class="grade-letter">A</span>
+                    <span class="grade-desc">Prime</span>
+                  </button>
+                  <button type="button" class="grade-btn is-active" data-value="B" role="radio" aria-checked="true">
+                    <span class="grade-letter">B</span>
+                    <span class="grade-desc">Strong</span>
+                  </button>
+                  <button type="button" class="grade-btn" data-value="C" role="radio" aria-checked="false">
+                    <span class="grade-letter">C</span>
+                    <span class="grade-desc">Moderate</span>
+                  </button>
+                  <button type="button" class="grade-btn" data-value="D" role="radio" aria-checked="false">
+                    <span class="grade-letter">D</span>
+                    <span class="grade-desc">Elevated</span>
+                  </button>
+                  <button type="button" class="grade-btn" data-value="E" role="radio" aria-checked="false">
+                    <span class="grade-letter">E</span>
+                    <span class="grade-desc">High</span>
+                  </button>
+                  <button type="button" class="grade-btn" data-value="F" role="radio" aria-checked="false">
+                    <span class="grade-letter">F</span>
+                    <span class="grade-desc">Very High</span>
+                  </button>
+                  <button type="button" class="grade-btn" data-value="G" role="radio" aria-checked="false">
+                    <span class="grade-letter">G</span>
+                    <span class="grade-desc">Critical</span>
+                  </button>
+                </div>
+                <p class="field-help">Credit quality tier assigned by the lender from <strong>A</strong> (lowest risk)
+                  to <strong>G</strong> (highest risk). Example: <strong>B</strong>.</p>
+                <p class="field-error" id="err-loan_grade" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Submit Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="resetBtn">
+              Reset Form
+            </button>
+            <button type="submit" class="btn-primary" id="submitBtn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Run Risk Assessment</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Prediction Results & Risk Visualization -->
+      <aside class="results-column" aria-label="Risk assessment results">
+        <div class="results-sticky">
+          <!-- Primary Prediction Result Card -->
+          <div class="card result-card" id="resultCard" aria-live="polite">
+            <!-- Idle / Initial Empty State -->
+            <div class="result-empty" id="resultEmpty">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="24" stroke="rgba(20, 184, 166, 0.25)" stroke-width="2"
+                    stroke-dasharray="4 4" />
+                  <path d="M18 32C18 26.4772 22.4772 22 28 22C33.5228 22 38 26.4772 38 32" stroke="#14b8a6"
+                    stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M28 32L34 25" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="28" cy="32" r="2.5" fill="#34d399" />
+                </svg>
+              </div>
+              <h3>Ready to Evaluate</h3>
+              <p>
+                Fill in the applicant's details in the form — or choose a <strong>Sample Profile</strong> above — then
+                select <strong>Run Risk Assessment</strong> to see your result.
+              </p>
+              <div class="empty-checklist">
+                <div class="check-item"><span>✓</span> Estimated default probability score</div>
+                <div class="check-item"><span>✓</span> Simple Low, Moderate, or High Risk rating</div>
+                <div class="check-item"><span>✓</span> Friendly, plain-English explanation</div>
+              </div>
+            </div>
+
+            <!-- Loading Skeleton State -->
+            <div class="result-loading hidden" id="resultLoading" aria-hidden="true">
+              <div class="skeleton-header-row">
+                <div class="skeleton skeleton-text short"></div>
+                <div class="skeleton skeleton-pill"></div>
+              </div>
+              <div class="skeleton-gauge"></div>
+              <div class="skeleton-grid">
+                <div class="skeleton skeleton-box"></div>
+                <div class="skeleton skeleton-box"></div>
+                <div class="skeleton skeleton-box"></div>
+              </div>
+            </div>
+
+            <!-- Active API Results View -->
+            <div class="result-active hidden" id="resultActive">
+              <div class="result-top">
+                <span class="result-kicker">Prediction Outcome</span>
+                <div class="risk-pill" id="riskCategoryPill">
+                  <span class="risk-pill-dot"></span>
+                  <span id="riskCategoryText">Low Risk</span>
+                </div>
+              </div>
+
+              <!-- Semi-Circular Risk Gauge Visualization -->
+              <div class="gauge-wrapper">
+                <div class="gauge-glow" id="gaugeGlow" aria-hidden="true"></div>
+                <svg class="risk-gauge" viewBox="0 0 280 156" role="img" aria-labelledby="gaugeTitle gaugeDesc">
+                  <title id="gaugeTitle">Default Probability Gauge</title>
+                  <desc id="gaugeDesc">Shows the estimated default probability percentage from 0% to 100%.</desc>
+                  <defs>
+                    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#10b981" />
+                      <stop offset="48%" stop-color="#f59e0b" />
+                      <stop offset="100%" stop-color="#f43f5e" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Background track arc (center 140,134 radius 106) -->
+                  <path class="gauge-track" d="M 34 134 A 106 106 0 0 1 246 134" fill="none" stroke-width="20"
+                    stroke-linecap="round" />
+
+                  <!-- Active colored progress arc -->
+                  <path id="gaugeProgress" class="gauge-progress" d="M 34 134 A 106 106 0 0 1 246 134" fill="none"
+                    stroke="url(#gaugeGradient)" stroke-width="20" stroke-linecap="round" />
+
+                  <!-- Clean scale endpoints -->
+                  <text x="34" y="153" text-anchor="middle" class="gauge-scale-label">0%</text>
+                  <text x="246" y="153" text-anchor="middle" class="gauge-scale-label">100%</text>
+                </svg>
+
+                <div class="gauge-center-readout">
+                  <div class="prob-value" id="probDisplay">0.0%</div>
+                  <div class="prob-label">Default Probability</div>
+                </div>
+              </div>
+
+              <!-- Key Summary Information Cards -->
+              <div class="metrics-grid">
+                <div class="metric-tile">
+                  <div class="metric-top">
+                    <svg class="metric-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 2L20 6V12C20 17.25 16.58 21.74 12 23C7.42 21.74 4 17.25 4 12V6L12 2Z"
+                        stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                    <span class="metric-label">Risk Level</span>
+                  </div>
+                  <span class="metric-value" id="metricRiskLevel">--</span>
+                </div>
+
+                <div class="metric-tile">
+                  <div class="metric-top">
+                    <svg class="metric-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      <circle cx="7.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                      <circle cx="16.5" cy="16.5" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                    </svg>
+                    <span class="metric-label">Loan-to-Income</span>
+                  </div>
+                  <span class="metric-value mono" id="metricLti">--</span>
+                </div>
+
+                <div class="metric-tile">
+                  <div class="metric-top">
+                    <svg class="metric-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 17L10 11L14 15L20 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path d="M16 9H20V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                    <span class="metric-label">Interest Rate</span>
+                  </div>
+                  <span class="metric-value mono" id="metricInterestRate">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session Assessment History Card -->
+          <div class="card history-card" id="historyCard">
+            <div class="history-header">
+              <div>
+                <h3>Recent Assessments</h3>
+                <p>Click any previous run to reload and compare.</p>
+              </div>
+              <button type="button" class="btn-text hidden" id="clearHistoryBtn">Clear</button>
+            </div>
+            <div class="history-empty" id="historyEmpty">
+              No assessments run in this session yet.
+            </div>
+            <ul class="history-list hidden" id="historyList"></ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CrediSense • Loan Default Risk Estimator</span>
+      <span>Risk estimates are informational only and do not guarantee loan approval or rejection.</span>
+    </div>
+  </footer>
+
+  <!-- Shared Tooltip Popover -->
+  <div class="tooltip-popover hidden" id="tooltipPopover" role="tooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
