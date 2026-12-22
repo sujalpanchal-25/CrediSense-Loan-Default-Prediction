@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" role="img" aria-label="CrediSense System Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060a11" />
+      <stop offset="100%" stop-color="#0b1322" />
+    </linearGradient>
+    <pattern id="archGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" rx="20" fill="url(#archBg)" />
+  <rect width="1200" height="620" rx="20" fill="url(#archGrid)" />
+  <rect x="1" y="1" width="1198" height="618" rx="19" fill="none" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1.5" />
+
+  <!-- Title Bar -->
+  <text x="44" y="46" fill="#2dd4bf" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4">SYSTEM ARCHITECTURE &amp; DATA FLOW</text>
+  <text x="44" y="76" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.6">End-to-End Loan Default Prediction Pipeline</text>
+
+  <!-- ==================== TOP ROW: ONLINE SERVING FLOW ==================== -->
+  <rect x="44" y="102" width="1112" height="238" rx="16" fill="#0f1726" fill-opacity="0.55" stroke="#14b8a6" stroke-opacity="0.22" stroke-width="1.2" />
+  <text x="64" y="128" fill="#34d399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">REAL-TIME INFERENCE LAYER (ONLINE)</text>
+
+  <!-- Box 1: Frontend -->
+  <g transform="translate(64, 146)">
+    <rect width="236" height="172" rx="14" fill="#090f1a" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.2" />
+    <rect x="14" y="14" width="84" height="22" rx="6" fill="#14b8a6" fill-opacity="0.14" />
+    <text x="56" y="29" text-anchor="middle" fill="#2dd4bf" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">FRONTEND</text>
+    <text x="14" y="58" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="16" font-weight="700">Responsive Web Studio</text>
+    <text x="14" y="78" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">static/index.html • css • app.js</text>
+    <line x1="14" y1="92" x2="222" y2="92" stroke="#94a3b8" stroke-opacity="0.14" />
+    <text x="14" y="112" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• 11 Borrower &amp; Loan Inputs</text>
+    <text x="14" y="131" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Auto-Sync LTI &amp; Presets</text>
+    <text x="14" y="150" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• SVG Gauge &amp; Session History</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="304" y1="220" x2="344" y2="220" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrowTeal)" />
+  <text x="324" y="208" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">POST</text>
+  <line x1="346" y1="244" x2="306" y2="244" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowSlate)" />
+  <text x="326" y="260" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">JSON</text>
+
+  <!-- Box 2: FastAPI -->
+  <g transform="translate(348, 146)">
+    <rect width="236" height="172" rx="14" fill="#090f1a" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.2" />
+    <rect x="14" y="14" width="84" height="22" rx="6" fill="#38bdf8" fill-opacity="0.14" />
+    <text x="56" y="29" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">API SERVER</text>
+    <text x="14" y="58" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="16" font-weight="700">FastAPI + Pydantic</text>
+    <text x="14" y="78" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">main.py • /predict • /</text>
+    <line x1="14" y1="92" x2="222" y2="92" stroke="#94a3b8" stroke-opacity="0.14" />
+    <text x="14" y="112" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Strict Schema Validation</text>
+    <text x="14" y="131" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Lifespan Model Preloading</text>
+    <text x="14" y="150" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• StaticFiles UI Serving</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="588" y1="232" x2="628" y2="232" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrowTeal)" />
+  <text x="608" y="218" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">DF</text>
+
+  <!-- Box 3: Calibrated ML Pipeline -->
+  <g transform="translate(632, 146)">
+    <rect width="256" height="172" rx="14" fill="#090f1a" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2" />
+    <rect x="14" y="14" width="106" height="22" rx="6" fill="#10b981" fill-opacity="0.14" />
+    <text x="67" y="29" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">ML PIPELINE</text>
+    <text x="14" y="58" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="16" font-weight="700">Calibrated XGBoost</text>
+    <text x="14" y="78" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">credit_risk_model.pkl</text>
+    <line x1="14" y1="92" x2="242" y2="92" stroke="#94a3b8" stroke-opacity="0.14" />
+    <text x="14" y="112" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Median + OneHot Imputation</text>
+    <text x="14" y="131" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• XGBClassifier (243 trees)</text>
+    <text x="14" y="150" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• 5-Fold Isotonic Calibration</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="892" y1="232" x2="932" y2="232" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrowTeal)" />
+  <text x="912" y="218" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">Prob</text>
+
+  <!-- Box 4: Decision Output -->
+  <g transform="translate(936, 146)">
+    <rect width="200" height="172" rx="14" fill="#090f1a" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2" />
+    <rect x="14" y="14" width="96" height="22" rx="6" fill="#f59e0b" fill-opacity="0.14" />
+    <text x="62" y="29" text-anchor="middle" fill="#fbbf24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">THRESHOLD</text>
+    <text x="14" y="58" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="16" font-weight="700">Risk Decision</text>
+    <text x="14" y="78" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">best_threshold = 0.443</text>
+    <line x1="14" y1="92" x2="186" y2="92" stroke="#94a3b8" stroke-opacity="0.14" />
+    <text x="14" y="112" fill="#6ee7b7" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="600">• Low Risk (&lt; 20%)</text>
+    <text x="14" y="131" fill="#fcd34d" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="600">• Moderate (20%–44.3%)</text>
+    <text x="14" y="150" fill="#fda4af" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="600">• High Risk (≥ 44.3%)</text>
+  </g>
+
+  <!-- ==================== BOTTOM ROW: OFFLINE TRAINING PIPELINE ==================== -->
+  <rect x="44" y="364" width="1112" height="218" rx="16" fill="#0f1726" fill-opacity="0.45" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1.2" />
+  <text x="64" y="390" fill="#fbbf24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">OFFLINE MODEL TRAINING &amp; EXPLAINABILITY PIPELINE (Credit_Risk.ipynb)</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(64, 412)">
+    <rect width="230" height="148" rx="12" fill="#090f1a" stroke="#94a3b8" stroke-opacity="0.24" />
+    <text x="14" y="28" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">01 • DATASET &amp; EDA</text>
+    <text x="14" y="54" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="15" font-weight="700">credit_risk_dataset.csv</text>
+    <text x="14" y="78" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• 32,581 historical loans</text>
+    <text x="14" y="98" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Deduplication (32,416)</text>
+    <text x="14" y="118" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Outlier filtering (age/emp)</text>
+  </g>
+
+  <line x1="298" y1="486" x2="332" y2="486" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+  <!-- Stage 2 -->
+  <g transform="translate(336, 412)">
+    <rect width="236" height="148" rx="12" fill="#090f1a" stroke="#94a3b8" stroke-opacity="0.24" />
+    <text x="14" y="28" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">02 • TRAINING &amp; TUNING</text>
+    <text x="14" y="54" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="15" font-weight="700">Stratified CV + Search</text>
+    <text x="14" y="78" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Logistic Reg vs XGBoost</text>
+    <text x="14" y="98" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• RandomizedSearch (150 iter)</text>
+    <text x="14" y="118" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Class imbalance weighting</text>
+  </g>
+
+  <line x1="576" y1="486" x2="610" y2="486" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+  <!-- Stage 3 -->
+  <g transform="translate(614, 412)">
+    <rect width="248" height="148" rx="12" fill="#090f1a" stroke="#94a3b8" stroke-opacity="0.24" />
+    <text x="14" y="28" fill="#94a3b8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">03 • CALIBRATION &amp; SHAP</text>
+    <text x="14" y="54" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="15" font-weight="700">Trustworthy Probabilities</text>
+    <text x="14" y="78" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Isotonic Calibration (CV=5)</text>
+    <text x="14" y="98" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• F1 Threshold Optimization</text>
+    <text x="14" y="118" fill="#cbd5e1" font-family="'Inter', system-ui, sans-serif" font-size="12">• Global &amp; Local SHAP</text>
+  </g>
+
+  <line x1="866" y1="486" x2="900" y2="486" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+  <!-- Stage 4: Joblib Export -->
+  <g transform="translate(904, 412)">
+    <rect width="232" height="148" rx="12" fill="#090f1a" stroke="#10b981" stroke-opacity="0.32" />
+    <text x="14" y="28" fill="#34d399" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700">04 • ARTIFACT EXPORT</text>
+    <text x="14" y="54" fill="#f1f5f9" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="15" font-weight="700">Serialized Joblib Files</text>
+    <text x="14" y="80" fill="#2dd4bf" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5">→ credit_risk_model.pkl</text>
+    <text x="14" y="102" fill="#fbbf24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5">→ best_threshold.pkl</text>
+    <text x="14" y="126" fill="#94a3b8" font-family="'Inter', system-ui, sans-serif" font-size="11.5">Loaded on FastAPI startup</text>
+  </g>
+
+  <!-- Vertical connector from Offline Artifacts up to Online ML Pipeline / Threshold -->
+  <path d="M 1020 412 L 1020 350 L 760 350 L 760 322" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowTeal)" />
+  <line x1="1036" y1="350" x2="1036" y2="322" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowAmber)" />
+</svg>
